@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIVON — বাংলাদেশের গাড়ি বুকিং প্ল্যাটফর্ম | বিনিয়োগকারীদের জন্য</title>
+<meta name="description" content="RIVON: ড্রাইভারসহ গাড়ি ভাড়ার অ্যাপ — কাস্টমার অ্যাপ, ড্রাইভার/মালিক অ্যাপ ও অ্যাডমিন প্যানেল। ব্যবসার মডেল, আয়, খরচ, প্রতিযোগী, নিরাপত্তা ও ঝুঁকি এক পাতায়।">
+<meta property="og:title" content="RIVON — গাড়ি বুকিং প্ল্যাটফর্ম">
+<meta property="og:description" content="অ্যাপ ডাউনলোড করুন, আর ২ মিনিটে পুরো ব্যবসাটা বুঝে নিন।">
+<meta property="og:image" content="https://shsakibul.github.io/rivon/img/logo-driver.png">
+<meta name="theme-color" content="#3FAE1E">
+<link rel="icon" href="img/logo-rivon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g:#3FAE1E; --g2:#2E8C12; --gt:#EEF8E9; --gs:#D8F0CC;
+    --ink:#16210F; --mute:#5B6656; --line:#E4EADF; --bg:#FAFCF8;
+    --red:#D64545; --redt:#FDEEEE; --amb:#B7791F; --ambt:#FFF6E5;
+    --r:18px; --sh:0 6px 24px rgba(22,33,15,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Hind Siliguri',sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--g2)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(250,252,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink)}
+  nav .brand img{width:34px;height:34px;border-radius:9px}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:4px 0}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;font-size:14px;text-decoration:none;color:var(--mute);padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;line-height:1.6}
+  .chips a:hover{color:var(--g2);border-color:var(--gs)}
+  /* hero */
+  header{padding:44px 0 26px;background:radial-gradient(1000px 420px at 80% -10%,var(--gs),transparent 70%)}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+  .logos{display:flex;gap:12px;margin-bottom:18px}
+  .logos img{width:64px;height:64px;border-radius:16px;box-shadow:var(--sh)}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 12px}
+  h1 em{font-style:normal;color:var(--g)}
+  .lead{font-size:18px;color:var(--mute);margin:0 0 22px;max-width:560px}
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+  .btn{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;text-decoration:none;color:#fff;background:var(--g);box-shadow:0 8px 20px rgba(63,174,30,.28);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.dark{background:var(--ink);box-shadow:0 8px 20px rgba(22,33,15,.22)}
+  .btn img{width:40px;height:40px;border-radius:10px;background:#fff;flex:none}
+  .btn b{display:block;font-size:17px;line-height:1.4}
+  .btn small{display:block;font-size:13px;opacity:.85;line-height:1.5}
+  .note{font-size:13.5px;color:var(--mute);margin-top:10px;max-width:560px}
+  .hero-art{background:#fff;border-radius:28px;padding:18px;box-shadow:var(--sh)}
+  /* sections */
+  section{padding:40px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{display:inline-block;font-size:13.5px;font-weight:600;color:var(--g2);background:var(--gt);padding:2px 12px;border-radius:99px;margin-bottom:8px}
+  h2{font-size:clamp(23px,3.4vw,30px);line-height:1.45;margin:0 0 6px}
+  .sub{color:var(--mute);margin:0 0 22px;max-width:680px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+  section.alt .card{background:var(--bg);box-shadow:none}
+  .card h3{font-size:18px;margin:0 0 4px;line-height:1.5;display:flex;align-items:center;gap:8px}
+  .card p{margin:0;color:var(--mute);font-size:15.5px}
+  .ic{width:34px;height:34px;border-radius:10px;background:var(--gt);color:var(--g2);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .ic svg{width:19px;height:19px}
+  .ic.red{background:var(--redt);color:var(--red)} .ic.amb{background:var(--ambt);color:var(--amb)}
+  /* summary */
+  .tldr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;color:var(--g2);line-height:1.4}
+  .stat span{font-size:14px;color:var(--mute);line-height:1.5;display:block}
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .steps li::before{content:counter(s, bengali);flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+  .steps b{display:block;line-height:1.5}
+  .steps span{color:var(--mute);font-size:15px}
+  /* money */
+  .eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:17px;margin:4px 0 18px}
+  .eq .pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;line-height:1.5}
+  .eq .pill.g{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+  th{background:var(--gt);font-weight:600;font-size:14.5px}
+  tr:last-child td{border-bottom:0}
+  td.num{font-weight:700;color:var(--g2);white-space:nowrap}
+  tr.us td{background:#F5FBF1}
+  .tbl{overflow-x:auto;border-radius:var(--r)}
+  .tbl table{min-width:640px}
+  .small{font-size:13.5px;color:var(--mute);margin-top:10px}
+  .tick{color:var(--g2);font-weight:700} .cross{color:var(--red);font-weight:700} .half{color:var(--amb);font-weight:700}
+  .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#7ED957);border-radius:99px}
+  .status{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+  .list li{display:flex;gap:8px;line-height:1.6;font-size:15.5px}
+  .list li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+  .list.todo li::before{background:var(--amb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/12px no-repeat}
+  .cta{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:26px;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}
+  .cta h2{color:#fff}
+  .cta p{opacity:.92;margin:0}
+  .cta .dl{grid-template-columns:1fr}
+  .cta .btn{background:#fff;color:var(--ink);box-shadow:none}
+  footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+  footer ol{padding-left:20px;margin:6px 0 0}
+  footer li{line-height:1.6;margin-bottom:3px;word-break:break-word}
+  @media (max-width:860px){
+    .hero,.split,.cta{grid-template-columns:1fr}
+    .hero > .hero-art{max-width:340px;justify-self:center}
+    .g3,.g4,.tldr{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .dl,.g2,.g3,.g4,.status{grid-template-columns:1fr}
+    .tldr{grid-template-columns:1fr 1fr}
+    nav .brand span{display:none}
+    .hero > .hero-art{display:none}
+    section{padding:32px 0}
+    .cta{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-5l2-5h14l3 5v5a2 2 0 1 1-4 0M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 12h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2.2.3 3.6 2 4 4.5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-sos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-rivon.png" alt="RIVON"><span>RIVON</span></a>
+    <div class="chips">
+      <a href="#model">আয়</a><a href="#cost">খরচ</a><a href="#rivals">প্রতিযোগী</a><a href="#safety">নিরাপত্তা</a><a href="#risk">ঝুঁকি</a><a href="#status">অবস্থা</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="logos">
+        <img src="img/logo-rivon.png" alt="RIVON কাস্টমার অ্যাপের লোগো">
+        <img src="img/logo-driver.png" alt="RIVON Driver অ্যাপের লোগো">
+      </div>
+      <h1>ড্রাইভারসহ গাড়ি ভাড়া — <em>এক অ্যাপে, বিশ্বাসের সাথে</em></h1>
+      <p class="lead">RIVON বাংলাদেশের গাড়ি ভাড়ার অনলাইন বাজার। যাত্রী মাইক্রো, কার বা SUV বুক করেন; যাচাই করা মালিক ও ড্রাইভার ট্রিপ চালান; প্রতিটি ট্রিপ থেকে RIVON কমিশন পায়।</p>
+      <div class="dl">
+        <a class="btn" href="apk/rivon-customer.apk" download>
+          <img src="img/logo-rivon.png" alt="">
+          <span><b>RIVON অ্যাপ</b><small>যাত্রীদের জন্য · ডাউনলোড</small></span>
+        </a>
+        <a class="btn dark" href="apk/rivon-driver.apk" download>
+          <img src="img/logo-driver.png" alt="">
+          <span><b>RIVON Driver</b><small>গাড়ির মালিক ও ড্রাইভার · ডাউনলোড</small></span>
+        </a>
+      </div>
+      <p class="note">Android ফোনের জন্য (প্রতিটি প্রায় ৫৬ MB)। বাটনে চাপলে ফাইল নামবে; তারপর <b>Open → Install</b> চাপুন। প্রথমবার ফোন “অজানা উৎস থেকে ইনস্টল” অনুমতি চাইতে পারে — Play Store-এ আসার আগে এটা স্বাভাবিক।</p>
+    </div>
+    <div class="hero-art"><img src="img/hero.webp" alt="RIVON গাড়ির ছবি" width="640" height="507"></div>
+  </div>
+  <div class="wrap">
+    <div class="tldr">
+      <div class="stat"><b>৩টি অ্যাপ</b><span>যাত্রী, মালিক/ড্রাইভার আর অ্যাডমিন — তৈরি ও চালু</span></div>
+      <div class="stat"><b>১০% কমিশন</b><span>প্রতিটি ট্রিপের ভাড়া থেকে (অ্যাডমিন থেকে বদলানো যায়)</span></div>
+      <div class="stat"><b>~১৭ ট্রিপ/দিন</b><span>এতেই মাসিক খরচ উঠে আসবে (আনুমানিক)</span></div>
+      <div class="stat"><b>$২৫৭ মিলিয়ন</b><span>২০২৯ সালে দেশের গাড়ি ভাড়ার বাজার (Statista পূর্বাভাস)<sup>১</sup></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">সমস্যা ও সমাধান</span>
+    <h2>কেন RIVON দরকার</h2>
+    <p class="sub">আজও বেশিরভাগ মানুষ ফেসবুক পেজ বা ফোনে দালালের মাধ্যমে গাড়ি ভাড়া করেন — দাম অস্পষ্ট, গাড়ি-ড্রাইভার অচেনা, টাকা দিয়ে গাড়ি না আসার ভয়।</p>
+    <div class="grid g3">
+      <div class="card"><h3><span class="ic"><svg><use href="#i-cash"/></svg></span>স্পষ্ট দাম</h3><p>বুক করার আগেই পুরো ভাড়া, টোল, রাতের চার্জ দেখা যায়। দরাদরির ঝামেলা নেই।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-shield"/></svg></span>যাচাই করা গাড়ি</h3><p>মালিক, ড্রাইভার ও গাড়ির কাগজ (NID, লাইসেন্স, ফিটনেস, ট্যাক্স) যাচাই না হলে গাড়ি দেখাই যায় না।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-lock"/></svg></span>দুই পক্ষের নিশ্চয়তা</h3><p>২০% অগ্রিম নিলে মালিক নিশ্চিন্ত; বাতিলে নিয়ম মেনে টাকা ফেরত পেলে যাত্রী নিশ্চিন্ত।</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">কীভাবে চলে</span>
+      <h2>যাত্রী ৪ ধাপে গাড়ি পান</h2>
+      <ol class="steps">
+        <li><span><b>গাড়ি খুঁজুন</b><span>এলাকা, তারিখ, সিট, AC দিয়ে — কোন গাড়ি কখন খালি তাও দেখা যায়।</span></span></li>
+        <li><span><b>বুক করে অগ্রিম দিন</b><span>bKash, Nagad, Rocket বা Upay দিয়ে ২০% অগ্রিম।</span></span></li>
+        <li><span><b>লাইভ ট্র্যাক করুন</b><span>ড্রাইভার কোথায় ম্যাপে দেখুন, চ্যাট বা কল করুন।</span></span></li>
+        <li><span><b>পিকআপ কোড দিয়ে যাত্রা শুরু</b><span>শেষে বাকি ভাড়া দিন ও রিভিউ দিন।</span></span></li>
+      </ol>
+    </div>
+    <div>
+      <h2 style="margin-top:6px">মালিক ৪ ধাপে আয় করেন</h2>
+      <ol class="steps">
+        <li><span><b>অ্যাকাউন্ট ও কাগজ জমা</b><span>একক ড্রাইভার, মালিক, বা কোম্পানি (অনেক গাড়ি) — তিন ধরনই চলে।</span></span></li>
+        <li><span><b>গাড়ি ও ড্রাইভার যোগ</b><span>মালিক নিজের ড্রাইভারদের যোগ করে ট্রিপ ভাগ করে দেন।</span></span></li>
+        <li><span><b>বুকিং ও অফার</b><span>সরাসরি বুকিং পান, বা যাত্রীর অনুরোধে নিজের দাম অফার করেন।</span></span></li>
+        <li><span><b>টাকা তুলুন</b><span>কমিশন কেটে বাকি টাকা ওয়ালেটে; bKash/Nagad-এ তোলা যায়।</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">যা তৈরি হয়ে গেছে</span>
+    <h2>বড় কোম্পানির মতো ফিচার, শুরু থেকেই</h2>
+    <p class="sub">সব কাজ তিনটি অ্যাপে ভাগ করা — যাত্রী অ্যাপ, RIVON Driver (মালিক/ড্রাইভার) অ্যাপ, আর অফিসের জন্য অ্যাডমিন প্যানেল।</p>
+    <div class="grid g4">
+      <div class="card"><h3><span class="ic"><svg><use href="#i-map"/></svg></span>লাইভ ম্যাপ</h3><p>বিনামূল্যের ম্যাপে বাংলা নাম, রাস্তা ধরে রুট, ড্রাইভারের অবস্থান।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-cal"/></svg></span>সময়ভিত্তিক বুকিং</h3><p>একই গাড়ি একই সময়ে দুইবার বুক হয় না; “৪:৩০-এ ফ্রি” দেখায়।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-users"/></svg></span>ফ্লিট ব্যবস্থা</h3><p>এক মালিক ৫০ জন পর্যন্ত ড্রাইভার ও অনেক গাড়ি চালাতে পারেন।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-chat"/></svg></span>চ্যাট ও নোটিফিকেশন</h3><p>অ্যাপের ভেতরে চ্যাট, পুশ নোটিফিকেশন, অফার পাঠানো।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-car"/></svg></span>ফিরতি ট্রিপ ডিল</h3><p>খালি ফেরা গাড়ি কম দামে বিক্রি — মালিকের বাড়তি আয়।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-gift"/></svg></span>প্রোমো ও রেফারেল</h3><p>প্রোমো কোড, বন্ধুকে আনলে বোনাস, ট্যুর প্যাকেজ।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-users"/></svg></span>বিয়ে/ইভেন্ট</h3><p>একসাথে কয়েকটি গাড়ির অনুরোধ, সাজানো গাড়ি।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-chart"/></svg></span>অ্যাডমিন প্যানেল</h3><p>যাচাই, টাকা, রিপোর্ট, স্টাফদের আলাদা দায়িত্ব, হটলাইন বুকিং।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <span class="kicker">ব্যবসার মডেল</span>
+    <h2>RIVON কীভাবে টাকা আয় করে</h2>
+    <p class="sub">মূল আয় প্রতিটি সফল ট্রিপের কমিশন। হিসাব সার্ভারে হয় — অ্যাপ থেকে কেউ বদলাতে পারে না।</p>
+    <div class="eq">
+      <span class="pill">ভাড়া ৳৫,০০০</span><span>−</span><span class="pill g">RIVON কমিশন ৳৫০০</span><span>=</span><span class="pill">মালিক পান ৳৪,৫০০</span>
+    </div>
+    <div class="grid g2" style="margin-bottom:22px">
+      <div class="card"><h3><span class="ic"><svg><use href="#i-cash"/></svg></span>এখনই চালু আয়</h3><p>ট্রিপ কমিশন (১০%) · অগ্রিম টাকা RIVON-এর কাছে জমা থাকে বলে কমিশন আটকে যায় না · নগদ ট্রিপের বকেয়া কমিশন বেশি হলে মালিকের নতুন বুকিং বন্ধ।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-chart"/></svg></span>পরে যোগ করা যায়</h3><p>ফিচার্ড লিস্টিং (গাড়ি উপরে দেখানো) · কোম্পানির জন্য মাসিক গাড়ি চুক্তি · ট্যুর প্যাকেজে লাভ · বিজ্ঞাপন।</p></div>
+    </div>
+
+    <h2 style="font-size:22px">মাসিক আয় কেমন হতে পারে</h2>
+    <p class="sub">ধরে নেওয়া: গড় ভাড়া ৳৪,০০০ → প্রতি ট্রিপে RIVON-এর আয় ৳৪০০। এটা আনুমানিক হিসাব, প্রতিশ্রুতি নয়।</p>
+    <div class="tbl"><table>
+      <tr><th>ধাপ</th><th>দিনে ট্রিপ</th><th>মাসে ট্রিপ</th><th>মাসিক কমিশন আয়</th><th>কখন সম্ভব</th></tr>
+      <tr><td>শুরু (ঢাকা)</td><td>১০</td><td>৩০০</td><td class="num">৳১,২০,০০০</td><td>প্রথম ৩–৬ মাস</td></tr>
+      <tr><td>বাড়ছে</td><td>৫০</td><td>১,৫০০</td><td class="num">৳৬,০০,০০০</td><td>৬–১২ মাস, ১৫০+ গাড়ি</td></tr>
+      <tr><td>বড় শহরগুলো</td><td>১৫০</td><td>৪,৫০০</td><td class="num">৳১৮,০০,০০০</td><td>১২–২৪ মাস, কয়েকটি বিভাগ</td></tr>
+    </table></div>
+    <p class="small">প্রতিটি সারিতে আয় = মাসে ট্রিপ × ৳৪০০। মালিকের আয়, অগ্রিম বা ভাড়ার পুরো টাকা এখানে ধরা হয়নি — শুধু RIVON-এর অংশ।</p>
+  </div>
+</section>
+
+<section id="cost" class="alt">
+  <div class="wrap">
+    <span class="kicker">খরচ</span>
+    <h2>কত টাকা খরচ হতে পারে</h2>
+    <p class="sub">অ্যাপ বানানোর বড় খরচ আর নেই — তিনটি অ্যাপই তৈরি। এখন খরচ মূলত মানুষ আর প্রচারে।</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3><span class="ic amb"><svg><use href="#i-cash"/></svg></span>মাসিক চলতি খরচ (আনুমানিক)</h3>
+        <div class="tbl" style="margin-top:8px"><table style="min-width:0">
+          <tr><td>সার্ভার ও ডাটাবেস</td><td class="num">৳৩,০০০–১২,০০০</td></tr>
+          <tr><td>SMS / OTP (নিজস্ব ফোন গেটওয়ে)</td><td class="num">৳০–২,০০০</td></tr>
+          <tr><td>৪–৫ জন স্টাফ (যাচাই, সাপোর্ট, টাকা)</td><td class="num">৳৮০,০০০–১,২০,০০০</td></tr>
+          <tr><td>মার্কেটিং (ফেসবুক, ড্রাইভার জোগাড়)</td><td class="num">৳৫০,০০০–১,৫০,০০০</td></tr>
+          <tr><td><b>মোট</b></td><td class="num">৳১.৫–৩ লাখ</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3><span class="ic amb"><svg><use href="#i-cal"/></svg></span>এককালীন খরচ</h3>
+        <ul class="list" style="margin-top:8px">
+          <li>Google Play ডেভেলপার অ্যাকাউন্ট — $২৫ (একবার)</li>
+          <li>ট্রেড লাইসেন্স ও কোম্পানির কাগজ — আনুমানিক ৳১০–৩০ হাজার</li>
+          <li>অনলাইন পেমেন্ট গেটওয়ে (SSLCommerz ইত্যাদি) চালু করা</li>
+          <li>Google Maps (ঐচ্ছিক, কার্ড লাগে) — এখন বিনামূল্যের ম্যাপ চলছে</li>
+        </ul>
+        <h3 style="margin-top:16px"><span class="ic"><svg><use href="#i-chart"/></svg></span>কখন খরচ উঠবে</h3>
+        <p>মাসিক খরচ ৳২ লাখ ধরলে → ৳২,০০,০০০ ÷ ৳৪০০ = মাসে ৫০০ ট্রিপ, অর্থাৎ <b>দিনে প্রায় ১৭টি</b> ট্রিপ হলেই খরচ ওঠে।</p>
+        <div class="bar" title="দিনে ১৭ / ৫০ ট্রিপ"><i style="width:34%"></i></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3><span class="ic"><svg><use href="#i-gift"/></svg></span>প্রথম ৬ মাসে বিনিয়োগ কোথায় যাবে (প্রস্তাব)</h3>
+      <p>মার্কেটিং ও যাত্রী আনা ~৪০% · স্টাফ ও অফিস ~৩৫% · ড্রাইভার/মালিক যোগ করার বোনাস ~১০% · লাইসেন্স, গেটওয়ে ও আইনি কাজ ~৫% · জরুরি রিজার্ভ ~১০%। মোট অঙ্ক ঠিক হবে পাইলটের লক্ষ্য (কত গাড়ি, কোন শহর) অনুযায়ী।</p>
+    </div>
+  </div>
+</section>
+
+<section id="rivals">
+  <div class="wrap">
+    <span class="kicker">প্রতিযোগী</span>
+    <h2>বাজারে কারা আছে, RIVON কোথায় আলাদা</h2>
+    <p class="sub">শহরের ভেতরের ছোট রাইডে Uber/Pathao-এর সাথে লড়াই নয় — RIVON-এর জায়গা ঘণ্টা/দিন ধরে ভাড়া, শহরের বাইরে ট্রিপ, বিয়ে-ট্যুর আর গাড়ির মালিকদের ব্যবসা চালানো।</p>
+    <div class="tbl"><table>
+      <tr><th>প্ল্যাটফর্ম</th><th>কী করে</th><th>শক্তি</th><th>দুর্বলতা (আমাদের সুযোগ)</th></tr>
+      <tr><td><b>Pathao Rental</b></td><td>২০২৪ সালে চালু গাড়ি ভাড়া, ভাড়া ৳৯৯৯ থেকে, ড্রাইভার দাম প্রস্তাব করতে পারে<sup>২</sup></td><td>বিশাল ব্র্যান্ড ও ব্যবহারকারী</td><td>মূলত রাইড/খাবার কোম্পানি; ভাড়া তাদের পাশের সেবা</td></tr>
+      <tr><td><b>Uber Intercity / Rental</b></td><td>শহরের বাইরে ট্রিপ ও ঘণ্টা ধরে ভাড়া<sup>৩</sup></td><td>আন্তর্জাতিক মান</td><td>২০২২-এর হিসাবে Rental মাত্র ৩ শহরে, Intercity ৪ শহরে<sup>৩</sup>; মাইক্রো/বিয়ের গাড়ি কম</td></tr>
+      <tr><td><b>Garibook</b></td><td>২০২০ থেকে আন্তঃজেলা, এয়ারপোর্ট, ঘণ্টা ধরে ভাড়া<sup>৪</sup></td><td>সরাসরি প্রতিযোগী; ড্রাইভারের কাছ থেকে কমিশন নেয় না<sup>৪</sup></td><td>মালিকের ফ্লিট ও কাগজের মেয়াদ ব্যবস্থাপনা, সময়ভিত্তিক খালি দেখানো আমাদের মতো নয়</td></tr>
+      <tr><td><b>ফেসবুক রেন্ট-এ-কার পেজ</b></td><td>হাজার হাজার ছোট ব্যবসা</td><td>পরিচিত, সস্তা</td><td>যাচাই নেই, ট্র্যাকিং নেই, অগ্রিম মার যাওয়ার ভয় — এরাই RIVON-এর মালিক হতে পারেন</td></tr>
+      <tr class="us"><td><b>RIVON</b></td><td>ড্রাইভারসহ গাড়ি ভাড়ার বাজার</td><td>কঠোর যাচাই, ফ্লিট ব্যবস্থা, অগ্রিম + ফেরত নিয়ম, ফিরতি ডিল, বাংলা-প্রথম</td><td>নতুন ব্র্যান্ড, এখনো ব্যবহারকারী নেই</td></tr>
+    </table></div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3><span class="ic"><svg><use href="#i-users"/></svg></span>মালিকদের টুল</h3><p>রেন্ট-এ-কার ব্যবসায়ী তাঁর সব গাড়ি, ড্রাইভার, আয় এক অ্যাপে চালান — এটাই সবচেয়ে বড় পার্থক্য।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-cal"/></svg></span>খালি সময় দেখা</h3><p>কোন গাড়ি কখন খালি তা ঘণ্টা ধরে দেখায়, তাই ভুল বুকিং হয় না।</p></div>
+      <div class="card"><h3><span class="ic"><svg><use href="#i-cash"/></svg></span>কম খরচে চলে</h3><p>বিনামূল্যের ম্যাপ, নিজস্ব SMS গেটওয়ে — বড়দের চেয়ে কম দামে টিকে থাকা যায়।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="alt">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">নিরাপত্তা</span>
+      <h2>টাকা আর তথ্য সুরক্ষিত</h2>
+      <ul class="list" style="margin-top:12px">
+        <li>প্রতিটি টেবিলে নিয়ম (Row Level Security) — কেউ অন্যের বুকিং, টাকা বা কাগজ দেখতে পারে না</li>
+        <li>ভাড়া, কমিশন, ফেরত — সব হিসাব সার্ভারে; অ্যাপ থেকে বদলানো অসম্ভব</li>
+        <li>NID/পাসপোর্ট, লাইসেন্স, গাড়ির কাগজ যাচাই ও মেয়াদ শেষ হলে সতর্কতা</li>
+        <li>পিকআপ কোড ছাড়া ট্রিপ শুরু হয় না; SOS বাটন; ট্রিপ পরিবারকে শেয়ার</li>
+        <li>নতুন ট্রিপের টাকা ২৪ ঘণ্টা পরে তোলা যায় — অভিযোগ মেটানোর সময়</li>
+        <li>bKash/Nagad-এর SMS মিলিয়ে পেমেন্ট নিজে থেকে যাচাই; একই TrxID দুইবার চলে না</li>
+        <li>অফিস স্টাফদের আলাদা দায়িত্ব — কে কী অনুমোদন দিল তার রেকর্ড থাকে</li>
+      </ul>
+    </div>
+    <div class="hero-art" style="max-width:380px;justify-self:center"><img src="img/safe.webp" alt="নিরাপত্তার প্রতীক" width="420" height="350"></div>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="wrap">
+    <span class="kicker">সৎ হিসাব</span>
+    <h2>ঝুঁকি ও দুর্বলতা — এবং কী করা হবে</h2>
+    <p class="sub">বিনিয়োগের আগে এগুলো জানা জরুরি।</p>
+    <div class="grid g2">
+      <div class="card"><h3><span class="ic red"><svg><use href="#i-alert"/></svg></span>শুরুতে গাড়ি ও যাত্রী দুটোই লাগে</h3><p>গাড়ি না থাকলে যাত্রী আসে না, যাত্রী না থাকলে মালিক আসেন না। <b>উপায়:</b> প্রথমে এক শহরে ৫০–১০০টি গাড়ির মালিককে সরাসরি যোগ করা, তারপর যাত্রী মার্কেটিং।</p></div>
+      <div class="card"><h3><span class="ic red"><svg><use href="#i-alert"/></svg></span>বড় প্রতিযোগীর বাজেট</h3><p>Pathao/Uber ছাড় দিয়ে দাম কমাতে পারে, Garibook কমিশন নেয় না। <b>উপায়:</b> বিয়ে, ট্যুর, ফ্লিট মালিক — যেখানে তারা দুর্বল সেখানে ফোকাস; কমিশন অ্যাডমিন থেকে বদলানো যায়।</p></div>
+      <div class="card"><h3><span class="ic amb"><svg><use href="#i-alert"/></svg></span>অনলাইন পেমেন্ট গেটওয়ে নেই</h3><p>কার্ডে পেমেন্টের জন্য ট্রেড লাইসেন্স লাগে। এখন bKash/Nagad/Rocket/Upay-এ টাকা পাঠিয়ে TrxID দেওয়া হয়, SMS মিলিয়ে যাচাই হয়।</p></div>
+      <div class="card"><h3><span class="ic amb"><svg><use href="#i-alert"/></svg></span>নগদ ট্রিপে কমিশন আদায়</h3><p>বাকি ভাড়া নগদে নিলে কমিশন বকেয়া থাকে। সীমা পেরোলে মালিকের নতুন বুকিং বন্ধ হয়; অগ্রিম RIVON-এর কাছে থাকে বলে ঝুঁকি কম।</p></div>
+      <div class="card"><h3><span class="ic amb"><svg><use href="#i-alert"/></svg></span>এখনো Play Store-এ নেই</h3><p>নতুন অ্যাকাউন্টে ১২ জন টেস্টার দিয়ে ১৪ দিন পরীক্ষার নিয়ম আছে — প্রায় ৩–৪ সপ্তাহ লাগবে।</p></div>
+      <div class="card"><h3><span class="ic amb"><svg><use href="#i-alert"/></svg></span>আইন ও টিম</h3><p>রাইড/ভাড়া সেবার সরকারি নিয়ম মানতে হবে; এখন প্রযুক্তির কাজ একজনের ওপর নির্ভরশীল — টিম বাড়ানো দরকার।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="alt">
+  <div class="wrap">
+    <span class="kicker">বর্তমান অবস্থা</span>
+    <h2>কী হয়েছে, কী বাকি</h2>
+    <div class="status" style="margin-top:14px">
+      <div class="card">
+        <h3>তৈরি ও পরীক্ষিত</h3>
+        <ul class="list" style="margin-top:8px">
+          <li>যাত্রী অ্যাপ, RIVON Driver অ্যাপ, অ্যাডমিন প্যানেল</li>
+          <li>যাচাই, অগ্রিম পেমেন্ট, ফেরত, ওয়ালেট ও টাকা তোলা</li>
+          <li>লাইভ ম্যাপ, চ্যাট, পুশ নোটিফিকেশন, SOS</li>
+          <li>Google ও ফোন নম্বরে লগইন</li>
+          <li>প্রতিটি আপডেট এমুলেটরে স্বয়ংক্রিয় পরীক্ষা</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>পরের ধাপ (বিনিয়োগ এলে দ্রুত হবে)</h3>
+        <ul class="list todo" style="margin-top:8px">
+          <li>Play Store-এ প্রকাশ</li>
+          <li>ট্রেড লাইসেন্স ও কার্ড পেমেন্ট গেটওয়ে</li>
+          <li>ঢাকায় পাইলট: ৫০–১০০টি যাচাই করা গাড়ি</li>
+          <li>প্রচার ও যাত্রী আনা</li>
+          <li>অন্য বিভাগীয় শহরে বিস্তার</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">প্রযুক্তি: React Native (Expo) অ্যাপ · Supabase (PostgreSQL) সার্ভার, মুম্বাই রিজিয়ন · বিনামূল্যের MapLibre ম্যাপ · Firebase পুশ।</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>নিজে চালিয়ে দেখুন</h2>
+        <p>দুটো অ্যাপ ফোনে নামিয়ে একটা বুকিং করে দেখুন — পুরো ব্যবস্থা কীভাবে চলে তা ৫ মিনিটে বুঝবেন। অ্যাডমিন প্যানেল দেখতে চাইলে প্রতিষ্ঠাতাকে জানান।</p>
+        <p style="margin-top:10px"><b>মোহাম্মদ সাকিবুল হাসান</b> — প্রতিষ্ঠাতা, RIVON</p>
+      </div>
+      <div class="dl">
+        <a class="btn" href="apk/rivon-customer.apk" download><img src="img/logo-rivon.png" alt=""><span><b>RIVON অ্যাপ</b><small>যাত্রীদের জন্য</small></span></a>
+        <a class="btn" href="apk/rivon-driver.apk" download><img src="img/logo-driver.png" alt=""><span><b>RIVON Driver</b><small>মালিক ও ড্রাইভার</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>তথ্যসূত্র</b> — সংখ্যাগুলো সর্বজনীন সূত্র থেকে; আয়-খরচের হিসাব আনুমানিক।
+    <ol>
+      <li>Statista — Car Rentals, Bangladesh: ২০২৪-এ US$১৭৮.৮ মিলিয়ন, ২০২৯-এ US$২৫৬.৬ মিলিয়ন (পূর্বাভাস)। <a href="https://www.statista.com/outlook/mmo/shared-mobility/car-rentals/bangladesh" target="_blank" rel="noopener">statista.com</a></li>
+      <li>The Business Standard — Pathao Car Rental চালু, ভাড়া ৳৯৯৯ থেকে। <a href="https://www.tbsnews.net/economy/corporates/pathao-car-rental-effortless-journeys-919331" target="_blank" rel="noopener">tbsnews.net</a></li>
+      <li>Uber Newsroom — ২০ শহরে Uber; Rental ৩ শহরে, Intercity ৪ শহরে (২০২২)। <a href="https://www.uber.com/en-BD/newsroom/uber-expands-services-to-20-cities-across-all-8-divisions-in-bangladesh" target="_blank" rel="noopener">uber.com</a></li>
+      <li>Garibook — আমাদের সম্পর্কে (২০২০ থেকে, ড্রাইভারের কমিশন নেই)। <a href="https://fe.garibook.com/about-us" target="_blank" rel="noopener">garibook.com</a></li>
+    </ol>
+    <p style="margin-top:14px">© ২০২৬ RIVON · <a href="../privacy.html">গোপনীয়তা নীতি</a> · <a href="../terms.html">শর্তাবলি</a></p>
+  </div>
+</footer>
+</body>
+</html>
